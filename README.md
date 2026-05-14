@@ -1,7 +1,7 @@
 # Instrumental Variables for Econometric Analysis of Public Policy
 
-**Published:** draft
-**Medium:** [https://medium.com/@kyle-t-jones/instrumental-variables-for-econometric-analysis-of-public-policy-729956225201](https://medium.com/@kyle-t-jones/instrumental-variables-for-econometric-analysis-of-public-policy-729956225201)
+Published: draft
+Medium: [https://medium.com/@kyle-t-jones/instrumental-variables-for-econometric-analysis-of-public-policy-729956225201](https://medium.com/@kyle-t-jones/instrumental-variables-for-econometric-analysis-of-public-policy-729956225201)
 
 ## About
 

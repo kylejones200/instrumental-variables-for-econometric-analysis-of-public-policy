@@ -16,8 +16,8 @@ Public policy decisions often involve endogeneity, making IV indispensable for a
 ### Identifying and Validating Instrumental Variables
 Choosing the right instrument is crucial. A valid instrument satisfies two conditions:
 
-1.  [**Relevance**: The instrument must correlate with the endogenous explanatory variable. This ensures that the instrument influences the treatment variable.]
-2.  [**Exogeneity**: The instrument must not correlate with the error term. It should influence the dependent variable only through the endogenous explanatory variable, not directly.]
+1.  [Relevance: The instrument must correlate with the endogenous explanatory variable. This ensures that the instrument influences the treatment variable.]
+2.  [Exogeneity: The instrument must not correlate with the error term. It should influence the dependent variable only through the endogenous explanatory variable, not directly.]
 
 Relevance is tested using the first-stage regression, where the endogenous variable is regressed on the instrument. A strong correlation indicates relevance. Python's statsmodels library provides statistical tests to evaluate this correlation, ensuring the instrument's validity.
 
@@ -26,17 +26,17 @@ Exogeneity is more challenging to prove because it involves unobserved variables
 ### Two-Stage Least Squares (2SLS) Method
 Two-Stage Least Squares (2SLS) is the most common IV estimation method. It involves two stages:
 
-- **First Stage**: Regress the endogenous variable on the instrument(s) and other exogenous variables. This isolates the exogenous variation in the endogenous variable.
-- **Second Stage**: Regress the dependent variable on the fitted values from the first stage. This estimates the causal effect of the endogenous variable on the dependent variable, ensuring unbiased and consistent results.
+- First Stage: Regress the endogenous variable on the instrument(s) and other exogenous variables. This isolates the exogenous variation in the endogenous variable.
+- Second Stage: Regress the dependent variable on the fitted values from the first stage. This estimates the causal effect of the endogenous variable on the dependent variable, ensuring unbiased and consistent results.
 
 Python's statsmodels library provides an easy-to-use implementation of 2SLS, making it accessible for public policy analysts. The following example demonstrates 2SLS in Python, using a case study on public sentiment and policy adoption.
 
 ### Case Study: Public Sentiment and Policy Adoption
 Public sentiment influences policy adoption, but policy changes also shape public sentiment. This creates endogeneity due to reverse causality. To isolate the causal effect of public sentiment on policy adoption, we need a valid instrument.
 
-**Instrument Selection**: Media coverage volume serves as an instrument. Media coverage influences public sentiment by shaping narratives but does not directly affect policy adoption. This satisfies the exogeneity condition.
+Instrument Selection: Media coverage volume serves as an instrument. Media coverage influences public sentiment by shaping narratives but does not directly affect policy adoption. This satisfies the exogeneity condition.
 
-**Data Description**: We use a dataset containing the following variables:
+Data Description: We use a dataset containing the following variables:
 
 - `policy_adoption`: A binary variable indicating whether the policy was adopted (1) or not (0).
 - `sentiment`: Public sentiment score derived from news articles.
@@ -65,7 +65,7 @@ data = pd.read_csv('policy_sentiment_data.csv')
 print(data.head())
 ```
 
-**Exploratory Data Analysis (EDA)**
+Exploratory Data Analysis (EDA)
 
 ``` 
 # Check correlations to evaluate relevance of the instrument
@@ -76,7 +76,7 @@ plt.savefig('correlation_matrix.png')
 plt.show()
 ```
 
-**First-Stage Regression**
+First-Stage Regression
 
 ``` 
 # Regress sentiment on the instrument and control variables
@@ -89,7 +89,7 @@ first_stage_model = sm.OLS(y_first_stage, X_first_stage).fit()
 print(first_stage_model.summary())
 ```
 
-**Two-Stage Least Squares (2SLS)**
+Two-Stage Least Squares (2SLS)
 
 ``` 
 # Define the variables
@@ -110,7 +110,7 @@ iv_model = IV2SLS(y, X, Z).fit()
 print(iv_model.summary)
 ```
 
-**Validating the Instrument**
+Validating the Instrument
 
 ```python
 # Check relevance using the F-statistic from the first stage

@@ -1,3 +1,8 @@
+---
+canonical_link: "https://medium.com/p/729956225201"
+date_exported_from_medium: "November 10, 2025"
+---
+
 # Instrumental Variables for Econometric Analysis of Public Policy Instrumental variables (IV) solve one of the most challenging problems
 in econometric analysis: endogeneity. Endogeneity occurs when an...
 
@@ -129,7 +134,3 @@ This analysis shows how instrumental variables overcome endogeneity, providing u
 
 ### Key Takeaways
 Instrumental variables solve endogeneity, ensuring accurate and credible econometric analysis. This chapter explained how to identify and validate instruments, apply 2SLS using Python, and interpret results. It demonstrated the practical application of IV through a case study on public sentiment and policy adoption, showing how IV drives data-driven public policy decisions.
-
-\ [View original.](https://medium.com/p/729956225201)
-
-Exported from [Medium](https://medium.com) on November 10, 2025.

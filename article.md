@@ -53,14 +53,12 @@ import statsmodels.api as sm
 from linearmodels.iv import IV2SLS
 import matplotlib.pyplot as plt
 import seaborn as sns
-```
 
-``` 
+
 # Load the dataset
 data = pd.read_csv('policy_sentiment_data.csv')
-```
 
-``` 
+
 # Display the first few rows
 print(data.head())
 ```
@@ -82,9 +80,8 @@ First-Stage Regression
 # Regress sentiment on the instrument and control variables
 X_first_stage = sm.add_constant(data[['media_coverage', 'control_variables']])
 y_first_stage = data['sentiment']
-```
 
-``` 
+
 first_stage_model = sm.OLS(y_first_stage, X_first_stage).fit()
 print(first_stage_model.summary())
 ```
@@ -96,15 +93,13 @@ Two-Stage Least Squares (2SLS)
 y = data['policy_adoption']
 X = data[['sentiment', 'control_variables']]
 Z = data[['media_coverage', 'control_variables']]  # Instrument and exogenous variables
-```
 
-``` 
+
 # Add constant
 X = sm.add_constant(X)
 Z = sm.add_constant(Z)
-```
 
-``` 
+
 # 2SLS Model
 iv_model = IV2SLS(y, X, Z).fit()
 print(iv_model.summary)

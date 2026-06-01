@@ -11,14 +11,7 @@ Endogeneity undermines the reliability of ordinary least squares (OLS) estimates
 
 Consider the relationship between education and earnings. Education influences earnings, but higher-earning families can afford better education. This creates reverse causality, where the dependent variable (earnings) influences the independent variable (education). OLS cannot separate these effects, leading to biased estimates.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Disclaimer
 

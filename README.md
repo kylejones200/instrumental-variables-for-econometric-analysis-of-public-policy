@@ -11,7 +11,30 @@ Endogeneity undermines the reliability of ordinary least squares (OLS) estimates
 
 Consider the relationship between education and earnings. Education influences earnings, but higher-earning families can afford better education. This creates reverse causality, where the dependent variable (earnings) influences the independent variable (education). OLS cannot separate these effects, leading to biased estimates.
 
+## Project Structure
 
+```
+.
+├── README.md           # This file
+├── main.py             # Main entry point
+├── config.yaml         # Configuration file
+├── pyproject.toml      # Python dependencies
+├── src/
+│   └── core.py         # Data simulation, OLS, first-stage, and 2SLS estimators
+├── tests/              # Unit tests
+└── images/             # Generated plots and figures
+```
+
+## Usage
+
+```bash
+python main.py
+```
+
+This simulates the public-sentiment / policy-adoption case study from the
+article (media coverage as the instrument for sentiment) and prints the
+first-stage F-statistic alongside the biased OLS and 2SLS estimates of the
+effect of sentiment on policy support.
 
 ## Disclaimer
 

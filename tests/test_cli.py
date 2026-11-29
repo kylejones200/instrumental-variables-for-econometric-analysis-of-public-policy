@@ -49,3 +49,9 @@ def test_cli_overrides_reach_config():
 def test_describe_path_is_repo_relative(tmp_path):
     assert describe_path(REPO_ROOT / "figures" / "x.png") == "figures/x.png"
     assert describe_path(tmp_path / "x.png") == str(tmp_path / "x.png")
+
+
+def test_cli_output_log_starts_with_simulated_notice(caplog, tmp_path):
+    caplog.set_level(logging.INFO)
+    first_line = run_cli(tmp_path, "--n-obs", "800").read_text(encoding="utf-8").splitlines()[0]
+    assert first_line.startswith("SIMULATED data: seed 42, n = 800, true effect")

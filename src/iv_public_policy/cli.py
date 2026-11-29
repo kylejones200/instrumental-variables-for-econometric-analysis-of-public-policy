@@ -148,6 +148,17 @@ def run_analysis(
     """
     sim, est = config.simulation, config.estimation
     df = simulate_policy_data(sim)
+    # First line of every report: the article's CSV is not recoverable, so say plainly that
+    # these numbers come from simulated data with a known effect.
+    logger.info(
+        "SIMULATED data: seed %d, n = %d, true effect of sentiment on adoption probability %.*f "
+        "(the article's policy_sentiment_data.csv is not available)",
+        sim.seed,
+        sim.n_obs,
+        ESTIMATE_DECIMALS,
+        sim.true_sentiment_effect,
+    )
+    logger.info("")
     log_table(f"Data: {len(df)} simulated policies (first {HEAD_ROWS} rows)", df.head(HEAD_ROWS))
 
     correlation = df[CORRELATION_COLUMNS].corr()

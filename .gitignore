@@ -37,3 +37,7 @@ service-account*.json
 *.bak
 .pytest_cache/
 .ruff_cache/
+
+# SIMULATED data file written by `python -m iv_public_policy.article_data` for the article's code
+/policy_sentiment_data.csv
+*.csv.partial

@@ -1,3 +1,5 @@
+SIMULATED data: seed 42, n = 5000, true effect of sentiment on adoption probability 0.150 (the article's policy_sentiment_data.csv is not available)
+
 Data: 5000 simulated policies (first 5 rows)
    policy_adoption  sentiment  media_coverage  control_variables
 0                0     0.2279          0.5479            -0.5637

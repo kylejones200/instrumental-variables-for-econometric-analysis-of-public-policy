@@ -32,7 +32,11 @@ Options: `--seed`, `--n-obs`, `--true-effect`, `--media-effect`, `--cov-type`, `
 
 ## Data
 
-The article reads `policy_sentiment_data.csv`, which was not published with it. The package
+**The data is SIMULATED.** The article reads `policy_sentiment_data.csv`, which was not
+published with it and is not recoverable: it is not in
+[kylejones200/datasets](https://github.com/kylejones200/datasets) and no other copy of the
+original file has been found. Every number below comes from simulated data, and the first line of
+[`output.log`](output.log) says so (seed, number of rows, true effect). The package
 simulates a dataset with the article's columns (`policy_adoption`, `sentiment`, `media_coverage`,
 `control_variables`) from a seeded generator (`data.simulate_policy_data`, seed 42, 5,000 rows):
 

@@ -27,6 +27,19 @@ uv run python -m iv_public_policy --summaries # also log the full first-stage an
 uv run pytest -q
 ```
 
+### Run the article's code as published
+
+The post reads `policy_sentiment_data.csv` from the working directory. Write it at the repo root
+(**SIMULATED**: the package's seeded generator, seed 42, 5,000 rows, the article's columns; the
+same rows the CLI analyses; the file is git-ignored):
+
+```bash
+uv run python -m iv_public_policy.article_data
+```
+
+Then paste the post's blocks into `uv run python` from the repo root; the line
+`data = pd.read_csv('policy_sentiment_data.csv')` reads that file.
+
 Options: `--seed`, `--n-obs`, `--true-effect`, `--media-effect`, `--cov-type`, `--figures-dir`,
 `--output-log`. All simulation and estimation settings live in `src/iv_public_policy/config.py`.
 

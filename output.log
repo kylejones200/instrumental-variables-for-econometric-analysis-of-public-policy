@@ -1,0 +1,28 @@
+Data: 5000 simulated policies (first 5 rows)
+   policy_adoption  sentiment  media_coverage  control_variables
+0                0     0.2279          0.5479            -0.5637
+1                0    -0.1615         -0.1222             0.3259
+2                1     0.0952          0.7172             0.5337
+3                1    -0.1198          0.3947            -0.6667
+4                0    -0.9634         -0.8116            -0.9123
+
+Correlation matrix
+                 sentiment  media_coverage  policy_adoption
+sentiment           1.0000          0.6268           0.2660
+media_coverage      0.6268          1.0000           0.1254
+policy_adoption     0.2660          0.1254           1.0000
+
+First stage: sentiment on media_coverage and control_variables
+  media_coverage coefficient: 0.610
+  First Stage F-Statistic: 2314.85 (strong instrument; threshold 10)
+  Partial F-statistic of media_coverage: 3762.81
+
+Effect of sentiment on adoption probability
+  True effect: 0.150
+  OLS:  0.222 (SE 0.013)
+  2SLS: 0.175 (SE 0.019, robust)
+
+Wu-Hausman test of exogenous sentiment: statistic 10.34, p-value 0.0013 (rejected at 0.05)
+Overidentification test: 0 overidentifying restrictions (one instrument for one endogenous regressor), so no test applies
+
+Figure: figures/correlation_matrix.png

@@ -1,45 +1,94 @@
 # Instrumental Variables for Econometric Analysis of Public Policy
 
-Published: draft
-Medium: [https://medium.com/@kyle-t-jones/instrumental-variables-for-econometric-analysis-of-public-policy-729956225201](https://medium.com/@kyle-t-jones/instrumental-variables-for-econometric-analysis-of-public-policy-729956225201)
+Companion code for the Medium article
+[Instrumental Variables for Econometric Analysis of Public Policy](https://medium.com/@kyle-t-jones/instrumental-variables-for-econometric-analysis-of-public-policy-729956225201)
+(published 2026-07-01). The post as published, with its code, is in [`article.md`](article.md).
 
-## Business context
+## What the article shows
 
-Instrumental variables (IV) solve one of the most challenging problems in econometric analysis: endogeneity. Endogeneity occurs when an explanatory variable correlates with the error term, leading to biased and inconsistent estimates. In public policy analysis, endogeneity often arises from reverse causality, omitted variables, or measurement errors. For example, public sentiment may influence policy decisions, but policy decisions also shape public sentiment. Instrumental variables break this cycle, isolating the exogenous variation needed for accurate causal inference.
+Public sentiment drives policy adoption, and policy adoption feeds back into sentiment, so an OLS
+regression of adoption on sentiment is biased. The article uses media coverage as an instrument
+for sentiment and walks through:
 
-Endogeneity undermines the reliability of ordinary least squares (OLS) estimates. It violates the assumption of exogeneity, which requires the error term to be uncorrelated with the explanatory variables. When this assumption fails, OLS produces biased and inconsistent estimates, leading to misleading policy conclusions.
+- exploratory correlations between sentiment, media coverage and adoption;
+- the first-stage regression of sentiment on media coverage and controls, and its F-statistic
+  (above 10 means a strong instrument);
+- two-stage least squares (2SLS) for the effect of sentiment on adoption;
+- instrument validation: relevance via the first stage, and specification tests.
 
-Consider the relationship between education and earnings. Education influences earnings, but higher-earning families can afford better education. This creates reverse causality, where the dependent variable (earnings) influences the independent variable (education). OLS cannot separate these effects, leading to biased estimates.
+## Quick start
 
-## Project Structure
-
-```
-.
-├── README.md           # This file
-├── main.py             # Main entry point
-├── config.yaml         # Configuration file
-├── pyproject.toml      # Python dependencies
-├── src/
-│   └── core.py         # Data simulation, OLS, first-stage, and 2SLS estimators
-├── tests/              # Unit tests
-└── images/             # Generated plots and figures
-```
-
-## Usage
+Requires [uv](https://docs.astral.sh/uv/).
 
 ```bash
-python main.py
+uv sync --frozen
+uv run python -m iv_public_policy             # key numbers, figures/correlation_matrix.png
+uv run python -m iv_public_policy --summaries # also log the full first-stage and 2SLS tables
+uv run pytest -q
 ```
 
-This simulates the public-sentiment / policy-adoption case study from the
-article (media coverage as the instrument for sentiment) and prints the
-first-stage F-statistic alongside the biased OLS and 2SLS estimates of the
-effect of sentiment on policy support.
+Options: `--seed`, `--n-obs`, `--true-effect`, `--media-effect`, `--cov-type`, `--figures-dir`,
+`--output-log`. All simulation and estimation settings live in `src/iv_public_policy/config.py`.
+
+## Data
+
+The article reads `policy_sentiment_data.csv`, which was not published with it. The package
+simulates a dataset with the article's columns (`policy_adoption`, `sentiment`, `media_coverage`,
+`control_variables`) from a seeded generator (`data.simulate_policy_data`, seed 42, 5,000 rows):
+
+- an unobserved confounder raises both sentiment and adoption, so sentiment is endogenous;
+- media coverage shifts sentiment and reaches adoption only through sentiment, so it is a valid
+  instrument;
+- adoption is a 0/1 draw whose probability is linear in sentiment, so the linear probability model
+  is correctly specified and the true effect (0.15 per unit of sentiment) is known.
+
+## Results
+
+`uv run python -m iv_public_policy` reports (full output in [`output.log`](output.log)):
+
+| Quantity | Value |
+|---|---|
+| First-stage F-statistic (article's `first_stage_model.fvalue`) | 2314.85, strong instrument |
+| Partial F-statistic of `media_coverage` | 3762.81 |
+| True effect of sentiment on adoption probability | 0.150 |
+| OLS estimate | 0.222 (SE 0.013) |
+| 2SLS estimate | 0.175 (SE 0.019, robust) |
+| Wu-Hausman test of exogenous sentiment | 10.34, p = 0.0013 |
+
+OLS overstates the effect because of the confounder; 2SLS is centred on the true effect (0.175 is
+1.3 standard errors from 0.150 in this sample, and `tests/test_models.py` checks that with 100,000
+rows it lands within 0.02). The Wu-Hausman test rejects exogeneity of sentiment, which is why IV
+is needed. With one instrument for one endogenous regressor the model is exactly identified, so no
+overidentification test (Sargan or Hansen J) is available; it needs at least two instruments.
+
+![Correlation matrix](figures/correlation_matrix.png)
+
+## Article section to code
+
+| Article section | Code |
+|---|---|
+| Data Description | `data.simulate_policy_data`, column constants in `data.py` |
+| Exploratory Data Analysis | `cli.run_analysis` (correlations), `plotting.plot_correlation_matrix` |
+| First-Stage Regression | `models.fit_first_stage` |
+| Two-Stage Least Squares (2SLS) | `models.fit_iv_2sls`, compared with `models.fit_ols` |
+| Validating the Instrument | `models.compute_instrument_partial_f`, `models.run_endogeneity_test`, `models.count_overidentifying_restrictions` |
+| All sections | `config.AnalysisConfig`, `cli.main` (`python -m iv_public_policy`) |
+
+## Layout
+
+```
+article.md               the post as published
+src/iv_public_policy/    config.py, data.py, models.py, plotting.py, cli.py, article.mplstyle
+tests/                   data, models (2SLS vs manual two-step, large-sample recovery), CLI
+figures/                 correlation_matrix.png, written by the CLI
+output.log               report lines from the last CLI run
+```
 
 ## Disclaimer
 
-Educational/demo code only. Not financial, safety, or engineering advice. Use at your own risk. Verify results independently before any production or operational use.
+Educational/demo code only. Not financial, safety, or engineering advice. Verify results
+independently before any production or operational use.
 
 ## License
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
